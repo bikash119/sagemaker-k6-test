@@ -1,0 +1,42 @@
+{
+  "name": "sagemaker-k6-performance-test",
+  "version": "1.0.0",
+  "description": "K6 performance testing suite for AWS SageMaker vision models",
+  "type": "module",
+  "main": "dist/sagemaker-performance-test.js",
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "prepare-images": "node --loader ts-node/esm src/image-encoder.ts",
+    "test:basic": "npm run build && node scripts/run-k6.js run dist/src/sagemaker-performance-test.js",
+    "test:gradual": "npm run build && node scripts/run-k6.js run --config test-configs/gradual-load.json dist/src/sagemaker-performance-test.js",
+    "test:spike": "npm run build && node scripts/run-k6.js run --config test-configs/spike-test.json dist/src/sagemaker-performance-test.js",
+    "test:stress": "npm run build && node scripts/run-k6.js run --config test-configs/stress-test.json dist/src/sagemaker-performance-test.js",
+    "test:single": "npm run build && node scripts/run-k6.js run --iterations 1 --vus 1 dist/src/sagemaker-performance-test.js",
+    "validate-setup": "node --loader ts-node/esm src/validate-setup.ts",
+    "clean": "rm -rf dist/",
+    "setup": "npm install && npm run validate-setup"
+  },
+  "keywords": [
+    "k6",
+    "performance-testing",
+    "sagemaker",
+    "aws",
+    "vision-model",
+    "load-testing"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/k6": "^0.46.0",
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
